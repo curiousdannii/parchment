@@ -11,7 +11,7 @@ jobs:
   build-emglken:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: recursive
       - name: Get Emglken commit ref
@@ -19,7 +19,7 @@ jobs:
         run: echo "ref=$(git submodule status src/upstream/emglken | cut -c 2-13)" >> $GITHUB_OUTPUT
       - name: Cache the built Emglken
         id: cache-emglken
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             src/upstream/emglken/build/*.js
@@ -36,10 +36,10 @@ jobs:
     needs: build-emglken
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       - name: Install dependencies
@@ -59,7 +59,7 @@ jobs:
           ./tests/runtests.sh
       - name: Restore Emglken from the cache
         id: cache-emglken
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             src/upstream/emglken/build/*.js
@@ -79,13 +79,13 @@ jobs:
       - run: cp tools/deploy.gitignore .gitignore
       - name: Deploy to Pages 🚀
         if: github.ref == 'refs/heads/master'
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: gh-pages
           folder: .
       - name: Deploy to testing site 🚀
         if: github.ref == 'refs/heads/testing'
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: gh-pages
           clean: false
